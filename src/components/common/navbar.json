@@ -12,15 +12,15 @@
         "submenu": []
     },
     {
-        "label": "Ip Logs",
-        "icon": "feather-life-buoy",
-        "link": "/logs",
+        "label": "Bookings",
+        "icon": "feather-briefcase",
+        "link": "/help-center",
         "submenu": []
     },
     {
-        "label": "Help Center",
+        "label": "Ip Logs",
         "icon": "feather-life-buoy",
-        "link": "/help-center",
+        "link": "/logs",
         "submenu": []
     }
 ]

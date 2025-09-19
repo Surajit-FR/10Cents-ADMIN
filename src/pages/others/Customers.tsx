@@ -33,7 +33,7 @@ const Customers = (): JSX.Element => {
             fixedColumns: true,
             select: true,
             pagingType: 'full_numbers', // Custom pagination (First, Previous, Next, Last)
-            dom: '<"top d-flex justify-content-between align-items-center"lf>rt<"bottom"ip><"clear">', // Table structure (search, pagination, etc.)
+            dom: '<"top d-flex justify-content-between align-items-center"lf>rt<"bottom mt-3 mb-3"i<"mt-3"p><"clear">', // Table structure (search, pagination, etc.)
             serverSide: true,
             processing: true,
             ajax: async (data: any, callback: Function) => {

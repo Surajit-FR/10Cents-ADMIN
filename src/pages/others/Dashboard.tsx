@@ -15,14 +15,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../../store/Store";
 import { useEffect } from "react";
 import { GetAllUserRequest } from "../../store/reducers/UserReducers";
+import LatestBookings from "../../components/core/dashboard/LatestBooking";
 
 const Dashboard = (): JSX.Element => {
     const dispatch = useDispatch<AppDispatch>()
-    const {userData} = useSelector((state: RootState)=> state.userSlice)
+    const { userData } = useSelector((state: RootState) => state.userSlice)
 
-    useEffect(()=>{
+    useEffect(() => {
         dispatch(GetAllUserRequest("userSlice/GetAllUserRequest"))
-    },[dispatch])
+    }, [dispatch])
 
     return (
         <>
@@ -44,38 +45,44 @@ const Dashboard = (): JSX.Element => {
                     }
 
                     {/* PaymentRecord Section */}
-                    <PaymentRecord />
+                    {/* <PaymentRecord /> */}
 
 
                     {/* Cost Details Section */}
-                    <CostDetails />
+                    {/* <CostDetails /> */}
 
                     {/* CardListSectionOne */}
-                    {
+                    {/* {
                         cardListdata_one?.map((item: TCardListOneData, index: number) => {
                             return (
                                 <CardListSectionOne item={item} key={index} />
                             )
                         })
-                    }
+                    } */}
 
                     {/* LeadsOverview Section */}
-                    <LeadsOverview />
+                    {/* <LeadsOverview /> */}
 
                     {/* Latest Leads Section */}
-                    {userData &&userData.userData && userData.userData.length>0 && (
+                    {userData && userData.userData && userData.userData.length > 0 && (
 
-                    <LatestLeads userData={userData}/>
+                        <LatestLeads userData={userData} />
                     )}
 
                     {/* Upcoming Schedule Section */}
-                    <UpcomingSchedule />
+                    {/* <UpcomingSchedule /> */}
 
                     {/* Project Status Section */}
-                    <ProjectStatus />
+                    {/* <ProjectStatus /> */}
 
                     {/* Team Progress Section */}
-                    <TeamProgress />
+                    {/* <TeamProgress /> */}
+                    {/* latest booking section */}
+                    {userData && userData.userData && userData.userData.length > 0 && (
+
+                        <LatestBookings userData={userData} />
+                    )}
+
                 </div>
             </div>
         </>
