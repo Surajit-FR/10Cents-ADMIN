@@ -5,19 +5,21 @@ interface Props {
     userData: Partial<GetAllUsersResponse>
 }
 
-const LatestLeads = ({userData}:Props): JSX.Element => {
+const LatestLeads = ({ userData }: Props): JSX.Element => {
     return (
         <>
-            <div className="col-xxl-8">
+            <div className="col-lg-12">
                 <div className="card stretch stretch-full">
                     <div className="card-header">
-                        <h5 className="card-title">Latest Leeds</h5>
+                        <Link to="/customers">
+                            <h5 className="card-title">Recent Registered Users</h5>
+                        </Link>
                         <div className="card-header-action">
                             <div className="card-header-btn">
-                                <div data-bs-toggle="tooltip" title="Delete">
+                                {/* <div data-bs-toggle="tooltip" title="Delete">
                                     <Link to="#" className="avatar-text avatar-xs bg-danger"
                                         data-bs-toggle="remove"> </Link>
-                                </div>
+                                </div> */}
                                 <div data-bs-toggle="tooltip" title="Refresh">
                                     <Link to="#" className="avatar-text avatar-xs bg-warning"
                                         data-bs-toggle="refresh"> </Link>
@@ -27,7 +29,7 @@ const LatestLeads = ({userData}:Props): JSX.Element => {
                                         data-bs-toggle="expand"> </Link>
                                 </div>
                             </div>
-                            <div className="dropdown">
+                            {/* <div className="dropdown">
                                 <Link to="#" className="avatar-text avatar-sm"
                                     data-bs-toggle="dropdown" data-bs-offset="25, 25">
                                     <div data-bs-toggle="tooltip" title="Options">
@@ -49,7 +51,7 @@ const LatestLeads = ({userData}:Props): JSX.Element => {
                                     <Link to="#" className="dropdown-item"><i
                                         className="feather-life-buoy"></i>Tips & Tricks</Link>
                                 </div>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                     <div className="card-body custom-card-action p-0">
@@ -67,39 +69,39 @@ const LatestLeads = ({userData}:Props): JSX.Element => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {userData.userData && userData.userData.length >0 ?(
-                                        userData.userData.slice(0,3).map((user)=>(
+                                    {userData.userData && userData.userData.length > 0 ? (
+                                        userData.userData.slice(0, 3).map((user) => (
                                             <tr key={user._id}>
-                                            <td>
-                                                <div className="d-flex align-items-center gap-3">
-                                                    {/* <div className="avatar-image">
+                                                <td>
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        {/* <div className="avatar-image">
                                                         <img src="./assets/images/avatar/2.png" alt=""
                                                             className="img-fluid" />
                                                     </div> */}
-                                                    <Link to="#">
-                                                        <span className="d-block">{user.firstName} {user.lastName}</span>
-                                                        {/* <span
+                                                        <Link to="#">
+                                                            <span className="d-block">{user.firstName} {user.lastName}</span>
+                                                            {/* <span
                                                             className="fs-12 d-block fw-normal text-muted">{user.email}</span> */}
-                                                    </Link>
-                                                </div>
-                                            </td>
-                                            {/* <td>
+                                                        </Link>
+                                                    </div>
+                                                </td>
+                                                {/* <td>
                                                 <span className="badge bg-gray-200 text-dark">Sent</span>
                                             </td> */}
-                                            <td>{user.email}</td>
-                                            <td>{new Date(user?.createdAt).toLocaleDateString() || '-- --'}</td>
-                                            <td>{user?.phone}</td>
-                                            {/* <td>
+                                                <td>{user.email}</td>
+                                                <td>{new Date(user?.createdAt).toLocaleDateString() || '-- --'}</td>
+                                                <td>{user?.phone}</td>
+                                                {/* <td>
                                                 <span className="badge bg-soft-success text-success">Completed</span>
                                             </td> */}
-                                            {/* <td className="text-end">
+                                                {/* <td className="text-end">
                                                 <Link to="#"><i
                                                     className="feather-more-vertical"></i></Link>
                                             </td> */}
-                                        </tr>
+                                            </tr>
                                         ))
-                                        
-                                    ):(
+
+                                    ) : (
                                         <div>No Users found .....</div>
                                     )}
                                 </tbody>

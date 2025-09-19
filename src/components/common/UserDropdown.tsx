@@ -4,7 +4,6 @@ import { AppDispatch, RootState } from "../../store/Store";
 import { AuthLogoutRequest } from "../../store/reducers/AuthReducers";
 import { useEffect } from "react";
 import { GetSingleUserRequest } from "../../store/reducers/UserReducers";
-import avarImageDefault from '../../../public/assets/images/avatar/1.png'
 
 const UserDropdown = (): JSX.Element => {
     const dispatch: AppDispatch = useDispatch();
@@ -27,7 +26,7 @@ const UserDropdown = (): JSX.Element => {
             <div className="dropdown-menu dropdown-menu-end nxl-h-dropdown nxl-user-dropdown">
             <div className="dropdown-header">
                 <div className="d-flex align-items-center">
-                    <img src="./assets/images/avatar/1.png" alt="user-image"
+                    <img src={singleUserData?.avatar ? singleUserData?.avatar :"/public/assets/images/avatar/1.png"} alt="user-image"
                         className="img-fluid user-avtar" />
                     <div>
                         <h6 className="text-dark mb-0">{singleUserData?.firstName} {singleUserData?.lastName}</h6>

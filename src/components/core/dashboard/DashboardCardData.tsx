@@ -28,10 +28,10 @@ const DashboardCardData = ({ data }: { data: TDashboardCardData }): JSX.Element 
                                 <Link to="#" className="fs-12 fw-medium text-muted text-truncate-1-line">
                                     {data.progressTitle}
                                 </Link>
-                                <div className="w-100 text-end">
+                                {/* <div className="w-100 text-end">
                                     <span className="fs-12 text-dark">{data.value}</span>
                                     <span className="fs-11 text-muted">({data.percentage})</span>
-                                </div>
+                                </div> */}
                             </div>
                             <div className="progress mt-2 ht-3">
                                 <div
