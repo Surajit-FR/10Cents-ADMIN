@@ -22,5 +22,33 @@
         "icon": "feather-life-buoy",
         "link": "/help-center",
         "submenu": []
+    },
+    {
+        "label": "Uploads",
+        "icon": "feather-life-buoy",
+        "link": "/upload",
+        "submenu": [
+
+        ]
+    },
+    {
+        "label": "Contents",
+        "icon": "feather-life-buoy",
+        "link": "/contents",
+        "submenu": [
+            
+        ]
+    },
+    {
+        "label": "Blogs",
+        "icon": "feather-life-buoy",
+        "link": "/blogs",
+        "submenu": [
+            
+        ]
     }
+
+
+
+
 ]
